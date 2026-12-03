@@ -18,10 +18,22 @@
     <link rel="icon" href="/images/dj-logo.jpg" type="image/jpeg">
     <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="/seen.js"></script>
+    <noscript><style>.loader{display:none}</style></noscript>
     <link rel="stylesheet" href="/css/site.css">
     <link rel="stylesheet" href="/css/books.css">
 </head>
 <body>
+    <div class="loader" id="loader" role="status" aria-live="polite">
+        <div class="loader-inner">
+            <img src="/images/dj-logo.jpg" alt="" width="76" height="76">
+            <p class="loader-name">Dilian Jaars</p>
+            <p class="loader-sub">Junior web developer</p>
+            <div class="loader-bar" aria-hidden="true"><span></span></div>
+            <p class="loader-text">Loading my portfolio</p>
+        </div>
+    </div>
+
     <div class="drift" aria-hidden="true"><i class="plate cyan"></i><i class="plate pink"></i><i class="plate yellow"></i></div>
     <a class="skip-link" href="#main">Skip to content</a>
 
@@ -186,6 +198,7 @@
         </div>
     </footer>
 
+    <script type="module" src="/js/client/loader.js"></script>
     <script type="module" src="/js/client/site.js"></script>
     <script type="module" src="/js/client/about.js"></script>
     <script type="module" src="/js/client/book.js"></script>

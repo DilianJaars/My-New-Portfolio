@@ -61,22 +61,20 @@ run `npm run build:client` (or `npm run build`) to refresh the browser scripts.
 | `npm run build` | Compile the server to `dist/` and the browser scripts to `public/js/` |
 | `npm start` | Run the compiled server (run `npm run build` first) |
 
-## The basketball gate
+## Loading screen and the basketball game
 
-New visitors see a basketball game before any page of the site. They get 3
-shots, and each is harder: the hoop moves, the wind pushes the ball, and from
-shot 2 a defender blocks the lane. Each shot has a 10 second clock. Sinking one
-basket lets them in (the browser sets a `dj_gate` cookie for the session). If
-all three miss they can try again, and after two failed rounds (six misses) the
-game lets them in anyway. Search engines and link previews skip it.
+The home page opens with a short loading screen (logo and progress bar, about
+two seconds) that shows once per browser session, then the site appears. There
+is no password and nothing to win.
 
-**Skip code:** "Skip with a code" asks for a code, checked on the server. The
-default is `1234`; set `GATE_SKIP_CODE` in Render to change it. After 8 wrong
-tries an IP is blocked for 15 minutes. This is a fun intro, not security: the
-cookie is not secret, so anyone who sets it themselves gets in.
+The basketball game is still there as a separate page, `/play.html`, linked as
+"Play the game" in every footer. It is just a game: three shots with a moving
+hoop, wind and a defender, and a button back to the portfolio afterwards.
 
-Files: `public/enter.html`, `public/css/gate.css`, `src/client/gate.ts` (the
-game) and `src/client/hoop-physics.ts` (physics and level rules).
+Files: `public/play.html`, `public/css/game.css`, `src/client/game.ts` (the
+game), `src/client/hoop-physics.ts` (the shot physics), and for the loading
+screen `src/client/loader.ts`, `public/seen.js` and the `.loader` styles in
+`public/css/site.css`.
 
 ## The book of websites
 

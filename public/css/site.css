@@ -1794,3 +1794,97 @@ dialog::backdrop {
         padding: 12px 14px;
     }
 }
+
+/* ---------- loading screen (home page) ---------- */
+
+.loader {
+    align-items: center;
+    animation: loader-fallback 0.01s linear 8s forwards;
+    background: var(--paper);
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    position: fixed;
+    transition: opacity 0.55s ease, transform 0.55s ease;
+    z-index: 300;
+}
+
+html.seen .loader {
+    display: none;
+}
+
+.loader.done {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-12px);
+}
+
+@keyframes loader-fallback {
+    to {
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+    }
+}
+
+.loader-inner {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+    padding: 24px;
+    text-align: center;
+}
+
+.loader-inner img {
+    animation: loader-bob 1.4s ease-in-out infinite;
+    border: 3px solid var(--ink);
+    border-radius: 50%;
+    box-shadow: 5px 5px 0 var(--cyan);
+    margin-bottom: 14px;
+}
+
+.loader-name {
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 6vw, 2.4rem);
+    font-weight: 800;
+    margin: 0;
+}
+
+.loader-sub,
+.loader-text {
+    color: var(--muted);
+    margin: 0;
+}
+
+.loader-bar {
+    background: var(--line);
+    border-radius: 999px;
+    height: 8px;
+    margin: 18px 0 6px;
+    overflow: hidden;
+    width: min(260px, 70vw);
+}
+
+.loader-bar span {
+    animation: loader-fill 1.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    background: linear-gradient(90deg, var(--cyan), var(--yellow));
+    border-radius: 999px;
+    display: block;
+    height: 100%;
+    width: 0;
+}
+
+@keyframes loader-fill {
+    0% { width: 0; }
+    60% { width: 72%; }
+    100% { width: 100%; }
+}
+
+@keyframes loader-bob {
+    50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loader-inner img { animation: none; }
+    .loader-bar span { animation-duration: 0.5s; }
+}

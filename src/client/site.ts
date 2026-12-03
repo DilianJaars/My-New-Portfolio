@@ -60,19 +60,14 @@ window.addEventListener(
 top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" }));
 paint();
 
-// Footer link to play the entry game again.
+// Footer link to the basketball game.
 const footerList = document.querySelector(".site-footer ul");
 if (footerList) {
     const item = document.createElement("li");
-    const replay = document.createElement("button");
-    replay.type = "button";
-    replay.className = "link-button";
-    replay.textContent = "Replay the game";
-    replay.addEventListener("click", () => {
-        document.cookie = "dj_gate=; Max-Age=0; path=/";
-        window.location.assign("/");
-    });
-    item.append(replay);
+    const play = document.createElement("a");
+    play.href = "/play.html";
+    play.textContent = "Play the game";
+    item.append(play);
     footerList.append(item);
 }
 

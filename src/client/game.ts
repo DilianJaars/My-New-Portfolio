@@ -51,12 +51,9 @@ const WHITE = token("--white", "#fcfcf9");
 const CREAM = "#f4ece5";
 const ORANGE = "#ff8a1f";
 
-// ---------- passing the gate ----------
-/** The gate was served in place of the page the visitor asked for, so go back to that page. */
-function enterSite(): void {
-    document.cookie = `dj_gate=1; path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
-    const here = location.pathname === "/enter" || location.pathname === "/enter.html" ? "/" : location.pathname + location.search;
-    location.assign(here);
+// ---------- leaving the game ----------
+function backToSite(): void {
+    location.assign("/");
 }
 
 // ---------- sound (off until the visitor turns it on) ----------
@@ -126,8 +123,6 @@ soundBtn.addEventListener("click", () => {
 type Phase = "aim" | "flying" | "between" | "over";
 let phase: Phase = "aim";
 let shotsTaken = 0;
-let roundsLost = 0;
-const ROUNDS_BEFORE_MERCY = 2; // after this many failed rounds, let the visitor in
 let shot: Shot | null = null;
 let clock = 0; // world time: the hoop and defender never stop moving
 let timeLeft = SHOT_CLOCK;
@@ -267,48 +262,6 @@ canvas.addEventListener("keydown", (e) => {
     status.textContent = `Angle ${keyAim.angle} degrees, power ${Math.round(keyAim.power * 100)} percent. Press space to shoot.`;
 });
 
-// ---------- skip code ----------
-const skipDialog = byId<HTMLDialogElement>("skipDialog");
-const skipForm = byId<HTMLFormElement>("skipForm");
-const skipCode = byId<HTMLInputElement>("skipCode");
-const skipMessage = byId("skipMessage");
-
-byId("skipBtn").addEventListener("click", () => {
-    skipMessage.textContent = "";
-    skipMessage.classList.remove("visible");
-    skipCode.value = "";
-    skipDialog.showModal();
-    skipCode.focus();
-});
-byId("skipCancel").addEventListener("click", () => skipDialog.close());
-
-function skipError(text: string): void {
-    skipMessage.textContent = text;
-    skipMessage.classList.add("visible");
-    skipDialog.classList.remove("shake");
-    void skipDialog.offsetWidth;
-    skipDialog.classList.add("shake");
-    skipCode.select();
-}
-
-skipForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    try {
-        const res = await fetch("/api/gate/skip", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ code: skipCode.value }),
-        });
-        if (res.ok) {
-            enterSite();
-            return;
-        }
-        skipError(res.status === 429 ? "Too many tries. Please wait a while." : "That code is not right.");
-    } catch {
-        skipError("Could not check the code. Please try again.");
-    }
-});
-
 // ---------- results ----------
 function burst(x: number, y: number, count: number, colors: string[], power: number): void {
     if (reduceMotion) return;
@@ -329,31 +282,24 @@ function burst(x: number, y: number, count: number, colors: string[], power: num
 
 function showResult(won: boolean, swish: boolean): void {
     phase = "over";
-    if (!won) roundsLost += 1;
-    const mercy = !won && roundsLost >= ROUNDS_BEFORE_MERCY;
-    retryBtn.hidden = won;
-    enterBtn.hidden = !(won || mercy);
-    retryBtn.textContent = mercy ? "Try once more" : "Try again";
+    enterBtn.hidden = false;
+    retryBtn.hidden = false;
+    retryBtn.textContent = "Play again";
     if (won) {
         resultTitle.textContent = swish ? "SWISH!" : "BUCKET!";
-        resultText.textContent = `You're in. Level ${shotsTaken} cleared. Welcome to my portfolio.`;
-        status.textContent = "You scored. Entering the portfolio.";
+        resultText.textContent = `Level ${shotsTaken} cleared. Nice shooting.`;
+        status.textContent = "You scored. Play again, or head back to the portfolio.";
         sounds.win();
-        window.setTimeout(enterSite, 3200);
-    } else if (mercy) {
-        resultTitle.textContent = "Good effort";
-        resultText.textContent = "Six shots against that defence is rough. Come on in.";
-        status.textContent = "You earned it. You can enter the portfolio, or try once more.";
     } else {
         resultTitle.textContent = "Out of shots";
         resultText.textContent = "Nothing but air. Take another run at it.";
-        status.textContent = "Out of shots. Press Try again for three new shots.";
+        status.textContent = "Out of shots. Press Play again for three new shots.";
     }
     result.hidden = false;
-    (won || mercy ? enterBtn : retryBtn).focus();
+    retryBtn.focus();
 }
 
-enterBtn.addEventListener("click", enterSite);
+enterBtn.addEventListener("click", backToSite);
 retryBtn.addEventListener("click", () => {
     result.hidden = true;
     shotsTaken = 0;
@@ -367,7 +313,7 @@ function handleEvents(s: Shot): void {
     for (const ev of s.events) {
         if (ev === "floor") {
             sounds.floor();
-            burst(s.x, FLOOR - 4, 6, [INK, "#8fa3da"], 260);
+            burst(s.x, FLOOR - 4, 6, [INK, "#879676"], 260);
         } else if (ev === "rim") {
             sounds.rim();
             lastHitAt = clock;

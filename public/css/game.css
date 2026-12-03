@@ -316,3 +316,12 @@ body.gate {
     color: var(--ink);
     font-weight: 700;
 }
+
+.gate-brand {
+    color: inherit;
+    text-decoration: none;
+}
+
+.gate-back {
+    font-weight: 700;
+}
