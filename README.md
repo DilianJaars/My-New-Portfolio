@@ -170,7 +170,7 @@ Two ways around that:
 ## Extra features
 
 - **Estimate calculator** (Services page): built from the price rows marked `data-calc`, so prices live in one place; sends the choices to the contact form.
-- **Shelf**: websites stand as upright spines; the chosen one steps forward as a cover (home page and Websites page).
+- **Bookcase**: every website is its own worn old book (binding, spine, cover and the way it comes off the shelf are worked out from the website, so they stay the same). Click one: it spins, falls to the floor, somersaults or swings out (depending on the book), shows its cover, then opens to a picture, the description and a link. Styles live in `public/css/books.css`, the looks in `src/client/book-style.ts`, the animation in `src/client/shelf.ts`.
 - **Website filter**: search box and tag chips on the Websites page (shown with 2+ websites).
 - **SEO**: `public/sitemap.xml`, canonical/OpenGraph tags and JSON-LD. Update the domain there if it changes from dilian.online.
 - **Polish**: scroll progress bar, back-to-top button, copy-email button, and a "Replay the game" footer link.
