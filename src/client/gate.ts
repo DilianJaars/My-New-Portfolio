@@ -42,13 +42,13 @@ const SHOT_CLOCK = 10; // seconds to take each shot
 // ---------- colours (read from the site's CSS tokens) ----------
 const css = getComputedStyle(document.documentElement);
 const token = (name: string, fallback: string): string => css.getPropertyValue(name).trim() || fallback;
-const INK = token("--navy", "#0f1f5c");
+const INK = token("--navy", "#2a1c12");
 const CYAN = token("--cyan", "#00a6e0");
 const PINK = token("--pink", "#ff5a8a");
 const YELLOW = token("--yellow", "#ffd60a");
 const PAPER = token("--paper", "#f2f2ec");
 const WHITE = token("--white", "#fcfcf9");
-const CREAM = "#fce5df";
+const CREAM = "#f4ece5";
 const ORANGE = "#ff8a1f";
 
 // ---------- passing the gate ----------
@@ -601,7 +601,7 @@ function drawDefender(d: DefenderState, index: number): void {
     const foot = FLOOR - d.lift;
     const top = d.body.y0;
     // shadow
-    g.fillStyle = "rgba(8, 16, 48, 0.35)";
+    g.fillStyle = "rgba(30, 18, 10, 0.35)";
     g.beginPath();
     g.ellipse(x, FLOOR + 12, 30 - d.lift / 5, 6, 0, 0, Math.PI * 2);
     g.fill();
@@ -752,7 +752,7 @@ function drawBall(): void {
 
     const height = Math.max(0, FLOOR - y - BALL_R);
     const sh = Math.max(0.35, 1 - height / 520);
-    g.fillStyle = "rgba(8, 16, 48, 0.33)";
+    g.fillStyle = "rgba(30, 18, 10, 0.33)";
     g.beginPath();
     g.ellipse(x, FLOOR + 14, BALL_R * 1.15 * sh, 5 * sh, 0, 0, Math.PI * 2);
     g.fill();

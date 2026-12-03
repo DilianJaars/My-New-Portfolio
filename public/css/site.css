@@ -1,6 +1,6 @@
 /* Dilian Jaars portfolio: shared styles
 
-   Idea: a risograph print. Royal blue ink on a soft pink-cream sheet, with hard offset shadows where the "plates" are slightly out of
+   Idea: a risograph print. Warm brown ink on a soft blush sheet, with sage, blush and clay accents, with hard offset shadows where the "plates" are slightly out of
    register. Each ink colour marks something: cyan = websites and front end,
    pink = logos and programming, yellow = mockups and practice.
 
@@ -23,16 +23,16 @@
 }
 
 :root {
-    --paper: #fce5df;
-    --white: #fff4f0;
-    --ink: #2d5acf;
-    --navy: #0f1f5c;
-    --cyan: #9bbcff;
-    --pink: #f6a6b8;
-    --yellow: #f9c3b2;
-    --muted: #4a62ad;
-    --line: rgba(45, 90, 207, 0.3);
-    --danger: #b3261e;
+    --paper: #f4ece5;
+    --white: #fbf6f2;
+    --ink: #3b2a1e;
+    --navy: #2a1c12;
+    --cyan: #879676;
+    --pink: #d3bdb0;
+    --yellow: #a67b5b;
+    --muted: #7b6556;
+    --line: rgba(59, 42, 30, 0.28);
+    --danger: #a3361f;
 
     --display: "Anybody", "Arial Black", "Helvetica Neue", Arial, sans-serif;
     --text: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
@@ -1654,7 +1654,7 @@ input[type="checkbox"] {
     width: 1px;
 }
 
-/* ---------- royal blue palette: dark text on the light inks ---------- */
+/* ---------- palette: dark text on the clay, sage and blush inks ---------- */
 
 .package-cta:hover,
 .ink-cyan,
@@ -1680,7 +1680,7 @@ input[type="checkbox"] {
 }
 
 dialog::backdrop {
-    background: rgba(8, 16, 48, 0.78);
+    background: rgba(30, 18, 10, 0.78);
 }
 
 .calc-result {
@@ -1689,7 +1689,7 @@ dialog::backdrop {
 }
 
 .calc-note {
-    color: #c6d3f6;
+    color: #dccabd;
 }
 
 .cta {
