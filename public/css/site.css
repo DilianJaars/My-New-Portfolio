@@ -1866,7 +1866,7 @@ html.seen .loader {
 }
 
 .loader-bar span {
-    animation: loader-fill 1.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation: loader-fill 4.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     background: linear-gradient(90deg, var(--cyan), var(--yellow));
     border-radius: 999px;
     display: block;
@@ -1886,5 +1886,5 @@ html.seen .loader {
 
 @media (prefers-reduced-motion: reduce) {
     .loader-inner img { animation: none; }
-    .loader-bar span { animation-duration: 0.5s; }
+    .loader-bar span { animation-duration: 0.8s; }
 }

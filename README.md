@@ -64,7 +64,7 @@ run `npm run build:client` (or `npm run build`) to refresh the browser scripts.
 ## Loading screen and the basketball game
 
 The home page opens with a short loading screen (logo and progress bar, about
-two seconds) that shows once per browser session, then the site appears. There
+four and a half seconds) that shows once per browser session, then the site appears. There
 is no password and nothing to win.
 
 The basketball game is still there as a separate page, `/play.html`, linked as

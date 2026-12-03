@@ -6,7 +6,7 @@ const loader = document.getElementById("loader");
 
 if (loader) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const minimum = reduce ? 500 : 1700;
+    const minimum = reduce ? 800 : 4500;
     const started = performance.now();
 
     const pageLoaded = new Promise<void>((resolve) => {
