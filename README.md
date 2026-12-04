@@ -172,3 +172,24 @@ Two ways around that:
 - **Website filter**: search box and tag chips on the Websites page (shown with 2+ websites).
 - **SEO**: `public/sitemap.xml`, canonical/OpenGraph tags and JSON-LD. Update the domain there if it changes from dilian.online.
 - **Polish**: scroll progress bar, back-to-top button, copy-email button, and a "Replay the game" footer link.
+
+## Contact form (messages to your inbox)
+
+The Get in touch form sends the message to your inbox through
+[Resend](https://resend.com) (free for low volume). Until it is set up, the form
+falls back to opening the visitor's email app.
+
+1. Sign up at resend.com **with the email address you want to receive messages on**, then create an API key.
+2. In Render (`dilian_jaars` service) add the environment variable `RESEND_API_KEY` with that key and save. Optionally add `CONTACT_TO` (defaults to dilian.jaars@gmail.com).
+3. Resend's test sender only delivers to the address you signed up with. To send from your own address, verify `dilian.online` in Resend and set `CONTACT_FROM` to e.g. `Portfolio <contact@dilian.online>`.
+
+Visitors' emails are set as the reply-to, so you can just hit reply. The
+server limits each visitor to 5 messages an hour and ignores a hidden spam
+field. Code: `src/server/mailer.ts` and `POST /api/contact` in `server.ts`.
+
+## Page transitions
+
+Moving between pages fades and slides the content while the header stays put
+(CSS view transitions in Chrome, Edge and Safari; a small fade fallback in
+`src/client/site.ts` elsewhere). It is switched off for visitors who ask their
+device to reduce motion.

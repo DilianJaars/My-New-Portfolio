@@ -50,12 +50,59 @@ function formIsValid(): boolean {
     return false;
 }
 
-form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!formIsValid()) return;
+function openEmailApp(): void {
     const { subject, body } = readForm();
     window.location.href =
         `mailto:${RECIPIENT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+const sendButton = byId<HTMLButtonElement>("sendButton");
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!formIsValid()) return;
+
+    const data = new FormData(form);
+    const field = (name: string): string => String(data.get(name) ?? "").trim();
+    sendButton.disabled = true;
+    sendButton.textContent = "Sending...";
+    setMessage(message);
+    try {
+        const response = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+                name: field("name"),
+                email: field("email"),
+                subject: field("subject"),
+                message: field("message"),
+                website: field("website"),
+            }),
+        });
+        const result = (await response.json().catch(() => ({}))) as { error?: string; fallback?: boolean };
+        if (response.ok) {
+            form.reset();
+            setSubject("");
+            setMessage(message, "Thank you! Your message is on its way to my inbox. I'll reply to the email you gave.", true);
+            return;
+        }
+        if (result.fallback) {
+            setMessage(message, `${result.error ?? "The form could not send."} I've opened your email app so you can send it from there.`);
+            openEmailApp();
+            return;
+        }
+        setMessage(message, result.error ?? "Something went wrong. Please try again.");
+    } catch {
+        setMessage(message, "Could not reach the server. Check your connection, or use the email buttons below.");
+    } finally {
+        sendButton.disabled = false;
+        sendButton.textContent = "Send message";
+    }
+});
+
+byId("mailButton").addEventListener("click", () => {
+    if (!formIsValid()) return;
+    openEmailApp();
     setMessage(message, "Your email app should open with the message ready to send.", true);
 });
 

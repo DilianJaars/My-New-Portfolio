@@ -6,6 +6,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { IMAGE_TYPES, createStore, usingSupabase } from "./store.js";
+import { createMailer } from "./mailer.js";
 
 // Works both compiled (dist/server) and under tsx (src/server): the project
 // root is always two folders up.
@@ -153,6 +154,59 @@ const REDIRECTS: Readonly<Record<string, string>> = {
 for (const [from, to] of Object.entries(REDIRECTS)) {
     app.get(from, (_req, res) => res.redirect(301, to));
 }
+
+// ---------- contact form ----------
+// Sends the message to the owner's inbox. Without RESEND_API_KEY the form is not
+// switched on, and the page falls back to opening the visitor's email app.
+const mailer = createMailer();
+const CONTACT_LIMIT = 5;
+const CONTACT_WINDOW_MS = 60 * 60 * 1000;
+const contactAttempts = new Map<string, { count: number; first: number }>();
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+app.post("/api/contact", async (req, res) => {
+    const body = (req.body ?? {}) as Record<string, unknown>;
+
+    // A hidden field that people never fill in but simple bots do: pretend it worked.
+    if (asText(body.website).trim() !== "") {
+        res.json({ ok: true });
+        return;
+    }
+
+    const ip = req.ip ?? "unknown";
+    const now = Date.now();
+    const seen = contactAttempts.get(ip);
+    if (!seen || now - seen.first > CONTACT_WINDOW_MS) contactAttempts.set(ip, { count: 0, first: now });
+    const attempts = contactAttempts.get(ip)!;
+    if (attempts.count >= CONTACT_LIMIT) {
+        res.status(429).json({ error: "You have sent a few messages already. Please try again later." });
+        return;
+    }
+
+    const name = asText(body.name).trim().slice(0, 100);
+    const email = asText(body.email).trim().slice(0, 200);
+    const subject = asText(body.subject).trim().replace(/[\r\n]+/g, " ").slice(0, 150);
+    const message = asText(body.message).trim().slice(0, 5000);
+    if (!name || !subject || !message || !EMAIL_PATTERN.test(email)) {
+        res.status(400).json({ error: "Please fill in every field, using a valid email address." });
+        return;
+    }
+
+    if (!mailer.configured) {
+        res.status(503).json({ error: "The form is not switched on yet.", fallback: true });
+        return;
+    }
+
+    attempts.count += 1;
+    try {
+        await mailer.send({ name, email, subject, message });
+        res.json({ ok: true });
+    } catch (error) {
+        attempts.count -= 1;
+        console.error("Contact form: sending failed:", error instanceof Error ? error.message : error);
+        res.status(502).json({ error: "The message could not be sent. Please email me directly.", fallback: true });
+    }
+});
 
 app.use(
     express.static(PUBLIC_DIR, {

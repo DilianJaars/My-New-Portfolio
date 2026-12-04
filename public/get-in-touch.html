@@ -130,12 +130,17 @@
                         <div class="field">
                             <label for="message">Message</label>
                             <textarea id="message" name="message" placeholder="Write your message here" required></textarea>
-                            <p class="hint">This opens a ready-to-send email in your mail app. Nothing is sent until you press send there.</p>
+                            <p class="hint">Your message goes straight to my inbox, and I reply to the email you give above.</p>
+                        </div>
+                        <div class="field visually-hidden" aria-hidden="true">
+                            <label for="website">Leave this empty</label>
+                            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
                         </div>
                         <p class="form-message" id="formMessage" role="alert"></p>
                         <div class="btn-row">
-                            <button class="btn" type="submit">Open in my email app</button>
-                            <button class="btn btn-ghost" type="button" id="gmailButton">Open in Gmail</button>
+                            <button class="btn" type="submit" id="sendButton">Send message</button>
+                            <button class="btn btn-ghost" type="button" id="mailButton">Use my email app</button>
+                            <button class="btn btn-ghost" type="button" id="gmailButton">Use Gmail</button>
                         </div>
                     </div>
                 </form>

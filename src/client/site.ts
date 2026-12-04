@@ -71,4 +71,26 @@ if (footerList) {
     footerList.append(item);
 }
 
+// Page transitions. Browsers with cross-page view transitions do it in CSS; for
+// the rest, fade the page out before leaving and fade the next one in.
+const hasViewTransitions = "CSSViewTransitionRule" in (window as unknown as Record<string, unknown>);
+if (!hasViewTransitions && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const root = document.documentElement;
+    root.classList.add("vt-fallback");
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted) root.classList.remove("vt-leaving");
+    });
+    document.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = (event.target as Element | null)?.closest<HTMLAnchorElement>("a[href]");
+        if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+        const url = new URL(link.href, window.location.href);
+        const samePage = url.pathname === window.location.pathname && url.search === window.location.search;
+        if (url.origin !== window.location.origin || samePage || !/^https?:$/.test(url.protocol)) return;
+        event.preventDefault();
+        root.classList.add("vt-leaving");
+        window.setTimeout(() => window.location.assign(url.href), 200);
+    });
+}
+
 export {};

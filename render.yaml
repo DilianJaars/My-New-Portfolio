@@ -9,6 +9,12 @@ services:
     envVars:
       - key: ADMIN_PASSWORD
         sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: CONTACT_TO
+        sync: false
+      - key: CONTACT_FROM
+        sync: false
       - key: SESSION_SECRET
         generateValue: true
       - key: NODE_ENV
