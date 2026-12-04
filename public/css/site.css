@@ -1948,3 +1948,185 @@ html.vt-leaving .site-footer {
         transition: none;
     }
 }
+
+/* ---------- dark theme ---------- */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #1c130e;
+    --white: #271a13;
+    --ink: #f1e3d8;
+    --muted: #b9a496;
+    --line: rgba(241, 227, 216, 0.26);
+    --danger: #ff9b86;
+}
+
+:root[data-theme="dark"] .calc-result {
+    color: #f4ece5;
+}
+
+:root[data-theme="dark"] .hero-copy,
+:root[data-theme="dark"] .section {
+    color: var(--ink);
+}
+
+.theme-toggle {
+    align-items: center;
+    background: transparent;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    flex: none;
+    height: 40px;
+    justify-content: center;
+    margin-left: auto;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.3s ease;
+    width: 40px;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    background: var(--ink);
+    color: var(--paper);
+    transform: rotate(18deg);
+}
+
+.theme-toggle svg {
+    height: 20px;
+    width: 20px;
+}
+
+/* ---------- paper grain (a faint risograph print texture) ---------- */
+
+body::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25  0 0 0 0 0.16  0 0 0 0 0.1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    content: "";
+    inset: 0;
+    mix-blend-mode: multiply;
+    opacity: 0.09;
+    pointer-events: none;
+    position: fixed;
+    z-index: 250;
+}
+
+:root[data-theme="dark"] body::after {
+    mix-blend-mode: screen;
+    opacity: 0.06;
+}
+
+/* ---------- tools and technologies strip ---------- */
+
+.marquee {
+    background: var(--ink);
+    border-block: 2px solid var(--ink);
+    color: var(--paper);
+    overflow: hidden;
+    padding: 14px 0;
+    transform: rotate(-1deg) scale(1.03);
+}
+
+.marquee-wrap {
+    margin: 20px 0;
+    overflow: hidden;
+    padding: 16px 0;
+}
+
+.marquee-track {
+    animation: marquee 38s linear infinite;
+    display: flex;
+    width: max-content;
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee ul {
+    display: flex;
+    flex: none;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.marquee li {
+    align-items: center;
+    display: flex;
+    font-family: var(--display);
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    padding: 0 22px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.marquee li::after {
+    background: var(--yellow);
+    content: "";
+    height: 10px;
+    margin-left: 44px;
+    transform: rotate(45deg);
+    width: 10px;
+}
+
+@keyframes marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none;
+        flex-wrap: wrap;
+        width: auto;
+    }
+
+    .marquee ul[aria-hidden="true"] {
+        display: none;
+    }
+
+    .marquee ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* ---------- cursor ring and card tilt (mouse users only) ---------- */
+
+.cursor-ring {
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    height: 34px;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    transition: width 0.2s ease, height 0.2s ease, background 0.2s ease, opacity 0.2s ease, margin 0.2s ease;
+    width: 34px;
+    z-index: 260;
+}
+
+.cursor-ring.on {
+    opacity: 0.7;
+}
+
+.cursor-ring.big {
+    background: color-mix(in srgb, var(--cyan) 35%, transparent);
+    height: 58px;
+    margin: -12px 0 0 -12px;
+    width: 58px;
+}
+
+.package.tilt {
+    transition: box-shadow 0.18s ease, transform 0.12s ease-out;
+}
+
+.package.tilt:hover {
+    transform: perspective(900px) translate(-3px, -3px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}

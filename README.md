@@ -193,3 +193,14 @@ Moving between pages fades and slides the content while the header stays put
 (CSS view transitions in Chrome, Edge and Safari; a small fade fallback in
 `src/client/site.ts` elsewhere). It is switched off for visitors who ask their
 device to reduce motion.
+
+## Styling extras
+
+- **Dark mode**: a sun/moon button in the header. It follows the visitor's device
+  setting at first and remembers their choice (`public/theme.js`, loaded early to
+  avoid a flash). The game page stays light.
+- **Paper grain**: a faint texture over every page.
+- **Tools strip**: a slowly scrolling band of technologies on the home page.
+- **Cursor ring and card tilt**: a soft ring follows the mouse and the price
+  cards tilt on hover (`src/client/fx.ts`). Mouse only, and off when the visitor
+  asks to reduce motion.
