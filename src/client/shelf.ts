@@ -332,8 +332,8 @@ export function createShelf(options: ShelfOptions): Shelf {
                     { transform: `translate(${dx}px, ${dy}px) scale(${s0})` },
                     { transform: "translate(0, 0) scale(1.06)", offset: 0.7 },
                     { transform: "translate(0, 0) scale(1)" },
-                ], 1900, "cubic-bezier(.3,.7,.2,1)", "none"),
-                anim(book, [{ transform: "rotateY(90deg)" }, { transform: "rotateY(-360deg)" }], 1900, "cubic-bezier(.45,.05,.2,1)", "rotateY(0deg)"),
+                ], 560, "cubic-bezier(.3,.7,.2,1)", "none"),
+                anim(book, [{ transform: "rotateY(90deg)" }, { transform: "rotateY(-360deg)" }], 560, "cubic-bezier(.45,.05,.2,1)", "rotateY(0deg)"),
             ]);
         } else if (entry === "flip") {
             await Promise.all([
@@ -341,22 +341,22 @@ export function createShelf(options: ShelfOptions): Shelf {
                     { transform: `translate(${dx}px, ${dy}px) scale(${s0})` },
                     { transform: `translate(${dx * 0.3}px, ${-h * 0.35}px) scale(1.15)`, offset: 0.5 },
                     { transform: "translate(0, 0) scale(1)" },
-                ], 1500, "cubic-bezier(.3,.7,.3,1)", "none"),
-                anim(book, [{ transform: "rotateX(0deg) rotateY(90deg)" }, { transform: "rotateX(-360deg) rotateY(0deg)" }], 1500, "cubic-bezier(.4,.1,.2,1)", "rotateY(0deg)"),
+                ], 520, "cubic-bezier(.3,.7,.3,1)", "none"),
+                anim(book, [{ transform: "rotateX(0deg) rotateY(90deg)" }, { transform: "rotateX(-360deg) rotateY(0deg)" }], 520, "cubic-bezier(.4,.1,.2,1)", "rotateY(0deg)"),
             ]);
         } else if (entry === "swing") {
             await Promise.all([
                 anim(fly, [
                     { transform: `translate(${dx}px, ${dy}px) scale(${s0})` },
                     { transform: "translate(0, 0) scale(1)" },
-                ], 800, "cubic-bezier(.25,.8,.3,1)", "none"),
+                ], 420, "cubic-bezier(.25,.8,.3,1)", "none"),
                 anim(book, [
                     { transform: "rotateY(90deg)" },
                     { transform: "rotateY(-42deg)", offset: 0.4 },
                     { transform: "rotateY(16deg)", offset: 0.62 },
                     { transform: "rotateY(-7deg)", offset: 0.8 },
                     { transform: "rotateY(0deg)" },
-                ], 2200, "ease-in-out", "rotateY(0deg)"),
+                ], 560, "ease-out", "rotateY(0deg)"),
             ]);
         } else {
             // fall: it tips off the shelf, drops to the floor, bounces and lies there
@@ -370,38 +370,38 @@ export function createShelf(options: ShelfOptions): Shelf {
                     { transform: `translate(0px, ${floorY}px) scale(1) rotate(360deg)`, offset: 0.78, easing: "ease-out" },
                     { transform: `translate(0px, ${floorY - 14}px) scale(1) rotate(360deg)`, offset: 0.87, easing: "ease-in" },
                     { transform: `translate(0px, ${floorY}px) scale(1) rotate(360deg)` },
-                ], 2000, "linear", `translate(0px, ${floorY}px)`),
-                anim(book, [{ transform: "rotateY(90deg)" }, { transform: "rotateY(90deg)", offset: 0.5 }, { transform: "rotateY(0deg)" }], 2000, "ease-in-out", "rotateY(0deg)"),
+                ], 640, "linear", `translate(0px, ${floorY}px)`),
+                anim(book, [{ transform: "rotateY(90deg)" }, { transform: "rotateY(90deg)", offset: 0.5 }, { transform: "rotateY(0deg)" }], 640, "ease-in-out", "rotateY(0deg)"),
             ]);
             if (!alive()) return;
             room.querySelector(".room-dust")!.classList.remove("puff");
             void (room.querySelector(".room-dust") as HTMLElement).offsetWidth;
             room.querySelector(".room-dust")!.classList.add("puff");
             // topple back and lie on the floor
-            await anim(book, [{ transform: "rotateX(0deg) translateY(0px)" }, { transform: `rotateX(62deg) translateY(${lieDown}px)` }], 700, "cubic-bezier(.5,0,.5,1)", `rotateX(62deg) translateY(${lieDown}px)`);
+            await anim(book, [{ transform: "rotateX(0deg) translateY(0px)" }, { transform: `rotateX(62deg) translateY(${lieDown}px)` }], 200, "cubic-bezier(.5,0,.5,1)", `rotateX(62deg) translateY(${lieDown}px)`);
             if (!alive()) return;
         }
         if (!alive()) return;
 
         // The front cover, on show.
         room.classList.add("front");
-        await sleep(entry === "fall" ? 500 : 900);
+        await sleep(entry === "fall" ? 40 : 60);
         if (!alive()) return;
 
         // Open: the cover swings back and the book slides across to centre the spread.
         const slide = narrowLayout() ? "none" : `translateX(${d / 2}px)`;
         book.classList.add("is-open");
         const jobs: Promise<void>[] = [
-            anim(shift, [{ transform: "translateX(0px)" }, { transform: slide === "none" ? "translateX(0px)" : slide }], 1500, "ease-in-out", slide),
+            anim(shift, [{ transform: "translateX(0px)" }, { transform: slide === "none" ? "translateX(0px)" : slide }], 420, "cubic-bezier(.3,.7,.2,1)", slide),
         ];
         if (entry === "fall") {
             jobs.push(
-                sleep(500).then(() =>
-                    anim(book, [{ transform: `rotateX(62deg) translateY(${lieDown}px)` }, { transform: `rotateX(16deg) translateY(${liftUp}px)` }], 1300, "ease-in-out", `rotateX(16deg) translateY(${liftUp}px)`)
+                sleep(80).then(() =>
+                    anim(book, [{ transform: `rotateX(62deg) translateY(${lieDown}px)` }, { transform: `rotateX(16deg) translateY(${liftUp}px)` }], 400, "ease-out", `rotateX(16deg) translateY(${liftUp}px)`)
                 )
             );
         } else {
-            jobs.push(anim(book, [{ transform: "rotateX(9deg)" }, { transform: "rotateX(0deg)" }], 1500, "ease-in-out", "rotateX(0deg)"));
+            jobs.push(anim(book, [{ transform: "rotateX(9deg)" }, { transform: "rotateX(0deg)" }], 420, "ease-out", "rotateX(0deg)"));
         }
         await Promise.all(jobs);
         if (!alive()) return;
@@ -431,13 +431,13 @@ export function createShelf(options: ShelfOptions): Shelf {
         if (book && !reduceMotion.matches) {
             book.classList.remove("is-open");
             const shift = node.querySelector<HTMLElement>(".shift");
-            if (shift) await anim(shift, [{ transform: shift.style.transform || "none" }, { transform: "translateX(0px)" }], 700, "ease-in-out", "translateX(0px)");
+            if (shift) await anim(shift, [{ transform: shift.style.transform || "none" }, { transform: "translateX(0px)" }], 300, "ease-in-out", "translateX(0px)");
             if (mine !== token) return;
-            await sleep(250);
+            await sleep(60);
             if (mine !== token) return;
         }
         node.classList.remove("on");
-        if (!reduceMotion.matches) await sleep(280);
+        if (!reduceMotion.matches) await sleep(120);
         if (mine !== token) return;
         node.remove();
         room = null;

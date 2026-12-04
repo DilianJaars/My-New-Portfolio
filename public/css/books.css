@@ -285,7 +285,7 @@ body.room-open {
     opacity: 0;
     overflow: hidden;
     position: fixed;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.2s ease;
     z-index: 200;
 }
 
@@ -583,7 +583,7 @@ body.room-open {
     transform: translateZ(calc(var(--t) / 2));
     transform-origin: 0 50%;
     transform-style: preserve-3d;
-    transition: transform 1.5s cubic-bezier(0.55, 0, 0.3, 1);
+    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
     width: 100%;
 }
 
@@ -940,7 +940,7 @@ body.room-open {
     position: absolute;
     right: 0;
     text-align: center;
-    transition: opacity 0.5s ease;
+    transition: opacity 0.25s ease;
 }
 
 .room.is-reading .room-caption {
