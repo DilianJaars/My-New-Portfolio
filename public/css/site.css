@@ -1901,44 +1901,59 @@ html.seen .loader {
     view-transition-name: site-header;
 }
 
+/* Near-seamless: a very short crossfade of the page body, no movement.
+   The header (and its theme button) is its own layer, so it never flickers. */
+html {
+    background: var(--paper);
+}
+
+::view-transition-group(root) {
+    animation-duration: 0.18s;
+}
+
 ::view-transition-old(root) {
-    animation: vt-out 0.22s ease both;
+    animation: vt-out 0.18s ease-out both;
 }
 
 ::view-transition-new(root) {
-    animation: vt-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: vt-in 0.18s ease-in both;
+}
+
+::view-transition-group(site-header),
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+    animation-duration: 0s;
 }
 
 @keyframes vt-out {
     to {
         opacity: 0;
-        transform: translateY(-10px);
     }
 }
 
 @keyframes vt-in {
     from {
         opacity: 0;
-        transform: translateY(16px);
     }
 }
 
 /* fallback for browsers without cross-page view transitions */
-html.vt-fallback main {
-    animation: vt-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+html.vt-fallback main,
+html.vt-fallback .site-footer {
+    animation: vt-in 0.2s ease-out both;
 }
 
 html.vt-leaving main,
 html.vt-leaving .site-footer {
     opacity: 0;
-    transform: translateY(-10px);
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition: opacity 0.12s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
     ::view-transition-old(root),
     ::view-transition-new(root),
-    html.vt-fallback main {
+    html.vt-fallback main,
+    html.vt-fallback .site-footer {
         animation: none;
     }
 

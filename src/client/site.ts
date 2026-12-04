@@ -136,7 +136,7 @@ if (!hasViewTransitions && !window.matchMedia("(prefers-reduced-motion: reduce)"
         if (url.origin !== window.location.origin || samePage || !/^https?:$/.test(url.protocol)) return;
         event.preventDefault();
         root.classList.add("vt-leaving");
-        window.setTimeout(() => window.location.assign(url.href), 200);
+        window.setTimeout(() => window.location.assign(url.href), 120);
     });
 }
 
