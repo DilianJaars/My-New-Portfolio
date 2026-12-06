@@ -1,46 +1,87 @@
 # Dilian Jaars — Portfolio
 
-A personal portfolio written in **TypeScript**: an Express server plus small
-browser scripts, with hand-written HTML and CSS. Visitors see the home page
-(with a book of websites they turn page by page), skills, services, contact and
-a **Websites** page listing everything. The owner can add or delete websites
-from the browser behind a single admin password.
+Live site: **https://dilian.online**
+Code: https://github.com/DilianJaars/My-New-Portfolio
 
-The look is a risograph print: spot-colour inks on newsprint paper. Cyan, pink
-and yellow mark skill groups, price lists and packages. Fonts are Anybody and Schibsted Grotesk, hosted in
-`public/fonts/` under the SIL Open Font License.
+My personal portfolio as a junior web developer. It shows my websites on a 3D
+bookshelf, lists my skills and services, has a quote calculator, a contact form
+that emails me, light and dark mode, and a small basketball game.
 
-## What's inside
+It is a **TypeScript** project: an Express server plus small browser scripts,
+with hand-written HTML and CSS. There is no front-end framework.
+
+## Built with AI help
+
+I used **Claude** (an AI assistant made by Anthropic) to help with the
+**styling and visual design** of this site: the earthy colour palette, the
+bookcase and book animations, dark mode, page transitions and other visual
+details, along with some of the front-end code that goes with them. The
+content, the ideas and the decisions about what goes on the site are mine.
+
+## Features
+
+| Feature | What it does |
+| --- | --- |
+| **Bookcase** | Every website is its own old, worn book on a shelf. Click one and it comes off the shelf (spins, falls, flips or swings out), shows its cover, then opens to a picture, a description and a link. |
+| **Website filter** | Search box and tag chips on the Websites page (shown when there are two or more sites). |
+| **Admin panel** | Add, edit and delete websites from the browser behind one admin password. |
+| **Quote calculator** | On the Services page. Built from the price rows on the page, and sends the choices to the contact form. |
+| **Contact form** | Emails me through Resend. Falls back to opening the visitor's email app if email is not set up. |
+| **Dark mode** | Sun/moon button in the header. Follows the device setting first and remembers the choice. |
+| **Loading screen** | A short logo and progress screen, shown once per browser session. |
+| **Page transitions** | A quick crossfade between pages (view transitions, with a small fallback). |
+| **Basketball game** | A separate page, `/play.html`: three shots with a moving hoop, wind and a defender. |
+| **Extras** | Paper grain texture, scrolling tools strip, cursor ring and card tilt (mouse only), scroll progress bar, back-to-top button, copy-email button. |
+| **SEO** | `sitemap.xml`, canonical and OpenGraph tags, and JSON-LD. |
+
+Animations switch off for visitors who ask their device to reduce motion.
+
+## Pages
+
+| Page | File |
+| --- | --- |
+| Home | `public/index.html` |
+| My websites (the bookcase) | `public/view-my-work.html` |
+| Skills | `public/my-skills.html` |
+| Services and calculator | `public/my-services.html` |
+| Get in touch | `public/get-in-touch.html` |
+| Game | `public/play.html` |
+| Not found | `public/404.html` |
+
+Old links such as `/websites.html` and `/My-Services.html` redirect to their
+new homes.
+
+## Project layout
 
 ```
 src/
-  server/server.ts       Express server and API
-  client/                Browser scripts (compiled to public/js/client/)
-    book.ts                Home page: the book of websites (page turns)
-    work.ts                Websites page: list and admin dialog
-    contact.ts             Contact form (opens a ready-to-send email)
-    site.ts                Footer year
-    dom.ts                 Small typed DOM helpers
-  shared/types.ts        Types used by both sides: WorkItem, Database, API shapes
+  server/
+    server.ts            Express server, security headers and API routes
+    store.ts             Where websites are saved: Supabase, or local files
+    mailer.ts            Sends contact messages through Resend
+  client/                Browser scripts (compiled to public/js/)
+    shelf.ts               Bookcase, book opening animations, reading view
+    book-style.ts          Each book's look (colours, spine, ornaments)
+    book.ts / work.ts      Home page and Websites page (including admin dialog)
+    contact.ts             Contact form
+    estimate.ts            Quote calculator
+    fx.ts                  Cursor ring and card tilt
+    loader.ts              Loading screen
+    game.ts, hoop-physics.ts   Basketball game and its shot physics
+    site.ts                Header, footer, theme toggle, page transition fallback
+    about.ts, skills.ts, dom.ts   Smaller page scripts and helpers
+  shared/types.ts        Types shared by server and browser
 public/                  What the server serves
-  index.html, view-my-work.html (the Websites page), my-skills.html,
-  my-services.html, get-in-touch.html, 404.html
-  css/site.css             All styles; colour, type and spacing tokens at the top
-  fonts/  images/          Fonts, your photo and the DJ logo
-  uploads/                 Images added through the admin panel (not committed)
-  js/                      Generated by `npm run build` (not committed)
+  css/site.css             Site styles; colour tokens at the top, dark theme at the end
+  css/books.css            Bookcase and book styles
+  css/game.css             Game styles
+  fonts/  images/          Fonts and images
+  theme.js, seen.js        Tiny scripts that run first (theme and loading screen)
 data/db.json             Websites committed to the repo, as JSON
-src/server/store.ts      Where websites are saved: Supabase, or local files
 supabase/setup.sql       One-time Supabase table and image bucket setup
-dist/                    Generated server build (not committed)
-tsconfig.*.json          Strict TypeScript config for server and client
 render.yaml              Render deploy config
 .env.example             Copy to .env for local development
 ```
-
-Old links still work: `/websites.html`, `/logos.html`, `/mockups.html` and
-`/My-Services.html` redirect to their new homes. Logos and mockups were
-removed; only websites remain.
 
 ## Run it locally
 
@@ -61,93 +102,29 @@ run `npm run build:client` (or `npm run build`) to refresh the browser scripts.
 | `npm run build` | Compile the server to `dist/` and the browser scripts to `public/js/` |
 | `npm start` | Run the compiled server (run `npm run build` first) |
 
-## Loading screen and the basketball game
+## Environment variables
 
-The home page opens with a short loading screen (logo and progress bar, about
-four and a half seconds) that shows once per browser session, then the site appears. There
-is no password and nothing to win.
+| Variable | Needed for |
+| --- | --- |
+| `ADMIN_PASSWORD` | The **Manage** panel. There is no default; leave empty to switch admin off. |
+| `SESSION_SECRET` | Keeps admin sign-ins across restarts. Render generates it for you. |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` | Saving websites permanently (see below). |
+| `RESEND_API_KEY` | Contact form emails. |
+| `CONTACT_TO` | Where messages go. Defaults to dilian.jaars@gmail.com. |
+| `CONTACT_FROM` | Optional sender, e.g. `Portfolio <contact@dilian.online>`. |
+| `PORT` | Optional. Render sets it itself. |
 
-The basketball game is still there as a separate page, `/play.html`, linked as
-"Play the game" in every footer. It is just a game: three shots with a moving
-hoop, wind and a defender, and a button back to the portfolio afterwards.
+## Adding websites
 
-Files: `public/play.html`, `public/css/game.css`, `src/client/game.ts` (the
-game), `src/client/hoop-physics.ts` (the shot physics), and for the loading
-screen `src/client/loader.ts`, `public/seen.js` and the `.loader` styles in
-`public/css/site.css`.
+Sign in with **Manage** on the Websites page and add a title, live link,
+screenshot, description and tools. The book appears on the shelf straight away.
 
-## The book of websites
+Render's free disk is **ephemeral**, so sites added this way vanish on
+redeploy unless you use one of these:
 
-The home page shows one two-page spread per website: the screenshot on the
-left, the title, description, tools and a **Visit site** button on the right.
-Visitors turn pages with **Previous page** and **Next page** (or the left and
-right arrow keys). Newest sites come first. On phones it shows one page at a
-time, and it skips the flip animation for people who ask their device for
-reduced motion. With no websites yet it shows a "No websites yet" page.
-
-## The admin panel
-
-On the Websites page, **Manage** asks for the admin password. Once signed in
-you can add a website (title, live link, screenshot, description, tools),
-**edit** an existing one (change any field, replace or remove its screenshot) or
-delete it. New sites appear in the book on the home page straight
-away.
-
-Security notes:
-
-- There is **no default password**. `ADMIN_PASSWORD` must come from the
-  environment. Set `SESSION_SECRET` too; without it the server uses a random
-  secret and admin sign-ins end whenever it restarts.
-- After 5 wrong passwords an IP address is locked out for 15 minutes.
-- Uploads are limited to JPG, PNG, WebP and GIF (no SVG) up to 8 MB.
-- Deleting an entry only removes files it uploaded itself. Images under
-  `public/images/` are never deleted.
-- Security headers (a strict Content Security Policy, `X-Frame-Options` and
-  others) are set on every response. Scripts, styles and fonts only load from
-  this site.
-
-> If an earlier version of this repo with a hardcoded password was ever
-> public, change `ADMIN_PASSWORD` to a new value. Git history keeps old code.
-
-## Deploy: GitHub → Render
-
-1. Push the repo to GitHub.
-2. In [Render](https://render.com): **New → Blueprint** (or **Web Service**) and
-   connect the repo. `render.yaml` fills in the settings:
-   - Build: `npm install` (its `postinstall` step compiles the TypeScript, so
-     a plain `npm install` or `yarn` build command also works)
-   - Start: `npm start`
-   - Health check: `/healthz`
-3. In the service's **Environment** tab set `ADMIN_PASSWORD`. `SESSION_SECRET`
-   is generated for you by the blueprint.
-4. Deploy.
-
-## Keep websites permanently with Supabase
-
-Websites added in **Manage** are saved in a free Supabase project (database
-plus image storage), so they survive redeploys and restarts.
-
-1. Create a free project at supabase.com.
-2. In **SQL Editor**, paste and run `supabase/setup.sql`. It creates the
-   `websites` table and a public `portfolio` image bucket.
-3. In **Project Settings → API**, copy the **Project URL** and a **secret /
-   service_role key**.
-4. In Render's **Environment** tab, add `SUPABASE_URL` and
-   `SUPABASE_SERVICE_KEY`, then redeploy.
-
-The key gives full access to the project, so keep it in Render only, never in
-the repo. Without these two variables the site still works, but Manage saves
-to local disk (see below). Entries in `data/db.json` always show too.
-
-## Adding work so it lasts (without Supabase)
-
-Render's free disk is **ephemeral**: entries added through the admin panel
-(and their uploaded images) disappear when the service redeploys or restarts.
-Two ways around that:
-
-- **Commit your work to the repo (free).** Add your projects to
-  `data/db.json` and put screenshots in `public/images/`, then push. Example
-  entry:
+- **Supabase (free, recommended).** See the next section.
+- **Commit them to the repo.** Add entries to `data/db.json` and put
+  screenshots in `public/images/`:
 
   ```json
   {
@@ -161,46 +138,53 @@ Two ways around that:
   }
   ```
 
-- **Use Supabase** (above, free).
-- **Add a Render persistent disk** (paid) mounted on `data/` and
-  `public/uploads/`, or move to a real database and image storage.
+## Keep websites permanently with Supabase
 
-## Extra features
+1. Create a free project at supabase.com.
+2. In **SQL Editor**, run `supabase/setup.sql`. It creates the `websites`
+   table and a public `portfolio` image bucket.
+3. In **Project Settings → API**, copy the **Project URL** and the
+   **service_role key**.
+4. In Render's **Environment** tab add `SUPABASE_URL` and
+   `SUPABASE_SERVICE_KEY`, then redeploy.
 
-- **Estimate calculator** (Services page): built from the price rows marked `data-calc`, so prices live in one place; sends the choices to the contact form.
-- **Bookcase**: every website is its own worn old book (binding, spine, cover and the way it comes off the shelf are worked out from the website, so they stay the same). Click one: it spins, falls to the floor, somersaults or swings out (depending on the book), shows its cover, then opens to a picture, the description and a link. Styles live in `public/css/books.css`, the looks in `src/client/book-style.ts`, the animation in `src/client/shelf.ts`.
-- **Website filter**: search box and tag chips on the Websites page (shown with 2+ websites).
-- **SEO**: `public/sitemap.xml`, canonical/OpenGraph tags and JSON-LD. Update the domain there if it changes from dilian.online.
-- **Polish**: scroll progress bar, back-to-top button, copy-email button, and a "Replay the game" footer link.
+The key gives full access to the project, so keep it in Render only, never in
+the repo. Entries in `data/db.json` always show too.
 
-## Contact form (messages to your inbox)
+## Contact form setup
 
-The Get in touch form sends the message to your inbox through
-[Resend](https://resend.com) (free for low volume). Until it is set up, the form
-falls back to opening the visitor's email app.
+1. Sign up at [resend.com](https://resend.com) with the email address that
+   should receive messages, then create an API key.
+2. In Render add `RESEND_API_KEY` (and optionally `CONTACT_TO`).
+3. Resend's test sender only delivers to the address you signed up with. To
+   send from your own address, verify `dilian.online` in Resend and set
+   `CONTACT_FROM`.
 
-1. Sign up at resend.com **with the email address you want to receive messages on**, then create an API key.
-2. In Render (`dilian_jaars` service) add the environment variable `RESEND_API_KEY` with that key and save. Optionally add `CONTACT_TO` (defaults to dilian.jaars@gmail.com).
-3. Resend's test sender only delivers to the address you signed up with. To send from your own address, verify `dilian.online` in Resend and set `CONTACT_FROM` to e.g. `Portfolio <contact@dilian.online>`.
+Visitors' emails are set as the reply-to, so you can just hit reply. Each
+visitor is limited to 5 messages an hour and a hidden spam field is ignored.
 
-Visitors' emails are set as the reply-to, so you can just hit reply. The
-server limits each visitor to 5 messages an hour and ignores a hidden spam
-field. Code: `src/server/mailer.ts` and `POST /api/contact` in `server.ts`.
+## Security
 
-## Page transitions
+- No default admin password. After 5 wrong passwords an IP address is locked
+  out for 15 minutes.
+- Uploads are limited to JPG, PNG, WebP and GIF (no SVG) up to 8 MB.
+- Deleting an entry only removes files it uploaded itself.
+- A strict Content Security Policy, `X-Frame-Options` and other headers are
+  set on every response. Scripts and styles only load from this site.
 
-Moving between pages fades and slides the content while the header stays put
-(CSS view transitions in Chrome, Edge and Safari; a small fade fallback in
-`src/client/site.ts` elsewhere). It is switched off for visitors who ask their
-device to reduce motion.
+## Deploy: GitHub → Render
 
-## Styling extras
+1. Push the repo to GitHub.
+2. In [Render](https://render.com): **New → Blueprint** (or **Web Service**)
+   and connect the repo. `render.yaml` fills in the settings:
+   build `npm install` (its `postinstall` compiles the TypeScript), start
+   `npm start`, health check `/healthz`.
+3. In the service's **Environment** tab set the variables above.
+4. Deploy. Pushing to the connected branch redeploys automatically.
 
-- **Dark mode**: a sun/moon button in the header. It follows the visitor's device
-  setting at first and remembers their choice (`public/theme.js`, loaded early to
-  avoid a flash). The game page stays light.
-- **Paper grain**: a faint texture over every page.
-- **Tools strip**: a slowly scrolling band of technologies on the home page.
-- **Cursor ring and card tilt**: a soft ring follows the mouse and the price
-  cards tilt on hover (`src/client/fx.ts`). Mouse only, and off when the visitor
-  asks to reduce motion.
+## Credits
+
+- Design, content and decisions: Dilian Jaars
+- Styling and visual design help: Claude by Anthropic (see above)
+- Fonts: Anybody and Schibsted Grotesk, under the SIL Open Font License
+  (licences in `public/fonts/`)
