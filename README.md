@@ -3,7 +3,7 @@
 Live site: **https://dilian.online**
 Code: https://github.com/DilianJaars/My-New-Portfolio
 
-My personal portfolio as a junior web developer. It shows my websites on a 3D
+My personal portfolio as a software developer. It shows my websites on a 3D
 bookshelf, lists my skills and services, has a quote calculator, a contact form
 that emails me, light and dark mode, and a small basketball game.
 
