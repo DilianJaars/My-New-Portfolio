@@ -31,6 +31,7 @@ content, the ideas and the decisions about what goes on the site are mine.
 | **Loading screen** | A short logo and progress screen, shown once per browser session. |
 | **Page transitions** | A quick crossfade between pages (view transitions, with a small fallback). |
 | **Basketball game** | A separate page, `/play.html`: three shots with a moving hoop, wind and a defender. |
+| **Bouncing ball** | A tiny ball hops on the Skills page and bounces to wherever you touch the skill cards (`src/client/skills.ts`). |
 | **Extras** | Paper grain texture, scrolling tools strip, cursor ring and card tilt (mouse only), scroll progress bar, back-to-top button, copy-email button. |
 | **SEO** | `sitemap.xml`, canonical and OpenGraph tags, and JSON-LD. |
 

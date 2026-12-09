@@ -2145,3 +2145,39 @@ body::after {
 .package.tilt:hover {
     transform: perspective(900px) translate(-3px, -3px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
 }
+
+/* ---------- bouncing ball (skills page, see skills.ts) ---------- */
+.bounce-layer {
+    height: 0;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 60;
+}
+
+.bounce-ball,
+.bounce-shadow {
+    display: block;
+    left: 0;
+    position: absolute;
+    top: 0;
+}
+
+.bounce-ball {
+    background: radial-gradient(circle at 35% 30%, #d9b08a, var(--yellow) 55%, #6f4d33);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1.5px var(--white);
+    height: 16px;
+    width: 16px;
+    will-change: transform;
+}
+
+.bounce-shadow {
+    background: var(--ink);
+    border-radius: 50%;
+    height: 6px;
+    width: 16px;
+    will-change: transform;
+}
